@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/monowire_emitter",
+  "textures": {
+    "0": "sandevistan:item/monowire_thermal",
+    "particle": "sandevistan:item/monowire_thermal"
+  }
+}

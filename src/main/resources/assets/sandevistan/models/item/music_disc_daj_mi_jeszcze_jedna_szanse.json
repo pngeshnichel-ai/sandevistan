@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sandevistan:item/music_disc_daj_mi_jeszcze_jedna_szanse"
+  }
+}

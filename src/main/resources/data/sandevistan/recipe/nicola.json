@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "RWR",
+    " I "
+  ],
+  "key": {
+    "S": "minecraft:sugar",
+    "R": "minecraft:sweet_berries",
+    "W": "minecraft:glass_bottle",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "sandevistan:nicola",
+    "count": 2
+  }
+}

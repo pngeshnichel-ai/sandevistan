@@ -1,0 +1,173 @@
+package com.smi7i.sandevistan.client.mob;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import com.smi7i.sandevistan.Sandevistan;
+import com.smi7i.sandevistan.mob.CyberpsychoEntity;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
+
+/**
+ * Рендерер Киберпсиха (мини-босс):
+ * - Перегруженный хромом скин + светящиеся красные импланты по всему телу (CyberEmissiveLayer);
+ * - 3D «Ручная пушка Мейна» / Огненная PLS на предплечье с ярким свечением при зарядке выстрела;
+ * - Во время рывка Сандевистана оставляет за собой шлейф призрачных красных/фиолетовых силуэтов.
+ */
+public class CyberpsychoRenderer extends HumanoidMobRenderer<CyberpsychoEntity, CyberMobRenderState, HumanoidModel<CyberMobRenderState>> {
+    private static final Identifier TEXTURE = Sandevistan.id("textures/entity/cyberpsycho.png");
+    private static final Identifier GLOW_TEXTURE = Sandevistan.id("textures/entity/cyberpsycho_glow.png");
+    private static final int FULL_BRIGHT = 15728880;
+    private static final int TRAIL_LIFE_TICKS = 16;
+
+    private record StoredSnap(
+            double x, double y, double z,
+            float bodyRot, float yHeadRot, float xRot,
+            float walkPos, float walkSpeed,
+            long tick, int index
+    ) {}
+
+    private static final Map<Integer, Deque<StoredSnap>> TRAILS = new HashMap<>();
+    private static final Map<Integer, Long> LAST_SNAP_TICK = new HashMap<>();
+    private static int snapCounter = 0;
+
+    public static void clearTrails() {
+        TRAILS.clear();
+        LAST_SNAP_TICK.clear();
+    }
+
+    public CyberpsychoRenderer(EntityRendererProvider.Context context) {
+        super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.55F);
+        this.addLayer(new CyberEmissiveLayer(this, s -> GLOW_TEXTURE));
+        this.addLayer(new MobPlsArmLayer(this));
+    }
+
+    @Override
+    public CyberMobRenderState createRenderState() {
+        return new CyberMobRenderState();
+    }
+
+    @Override
+    protected HumanoidModel.ArmPose getArmPose(CyberpsychoEntity entity, HumanoidArm arm) {
+        if (arm == HumanoidArm.RIGHT && entity.getArmImplant() == com.smi7i.sandevistan.mob.MobArmImplant.PLS && entity.isArmDeployed()) {
+            return HumanoidModel.ArmPose.BOW_AND_ARROW;
+        }
+        return super.getArmPose(entity, arm);
+    }
+
+    @Override
+    public void extractRenderState(CyberpsychoEntity entity, CyberMobRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.dashing = entity.isSandevistanDashing();
+        state.shockwaveWindup = entity.getShockwaveWindup();
+        MobPlsArmLayer.extractCyberwareState(entity, entity, state, partialTicks);
+        state.trailGhosts.clear();
+
+        long now = entity.level().getGameTime();
+        int id = entity.getId();
+        Deque<StoredSnap> queue = TRAILS.computeIfAbsent(id, k -> new ArrayDeque<>());
+
+        while (!queue.isEmpty() && now - queue.peekFirst().tick > TRAIL_LIFE_TICKS) {
+            queue.pollFirst();
+        }
+
+        if (entity.isSandevistanDashing()) {
+            long last = LAST_SNAP_TICK.getOrDefault(id, -100L);
+            if (now - last >= 2) {
+                LAST_SNAP_TICK.put(id, now);
+                queue.addLast(new StoredSnap(
+                        entity.getX(), entity.getY(), entity.getZ(),
+                        state.bodyRot, state.yRot, state.xRot,
+                        state.walkAnimationPos, state.walkAnimationSpeed,
+                        now, snapCounter++
+                ));
+                while (queue.size() > 7) queue.pollFirst();
+            }
+        }
+
+        if (queue.isEmpty()) {
+            TRAILS.remove(id);
+            LAST_SNAP_TICK.remove(id);
+            return;
+        }
+
+        for (StoredSnap snap : queue) {
+            float age = (now - snap.tick) + partialTicks;
+            float alpha = Mth.clamp(1.0F - age / (float) TRAIL_LIFE_TICKS, 0.0F, 1.0F) * 0.62F;
+            if (alpha <= 0.03F) continue;
+            state.trailGhosts.add(new CyberMobRenderState.TrailGhost(
+                    snap.x - state.x,
+                    snap.y - state.y,
+                    snap.z - state.z,
+                    snap.bodyRot,
+                    snap.yHeadRot,
+                    snap.xRot,
+                    snap.walkPos,
+                    snap.walkSpeed,
+                    alpha,
+                    (snap.index & 1) == 1
+            ));
+        }
+    }
+
+    @Override
+    public void submit(CyberMobRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        poseStack.pushPose();
+        poseStack.scale(1.04F, 1.04F, 1.04F);
+        super.submit(state, poseStack, collector, camera);
+        poseStack.popPose();
+
+        if (!state.trailGhosts.isEmpty()) {
+            for (CyberMobRenderState.TrailGhost g : state.trailGhosts) {
+                CyberMobRenderState ghostState = new CyberMobRenderState();
+                ghostState.ageInTicks = state.ageInTicks;
+                ghostState.bodyRot = g.bodyRot();
+                ghostState.yRot = g.yHeadRot();
+                ghostState.xRot = g.xRot();
+                ghostState.walkAnimationPos = g.walkPos();
+                ghostState.walkAnimationSpeed = g.walkSpeed();
+                ghostState.scale = 1.0F;
+
+                int a = Math.max(12, Math.min(255, Math.round(g.alpha() * 255.0F)));
+                int tint = g.altTint() ? ARGB.color(a, 0xCC, 0x20, 0xFF) : ARGB.color(a, 0xFF, 0x1A, 0x2E);
+
+                poseStack.pushPose();
+                poseStack.translate(g.relX(), g.relY(), g.relZ());
+                poseStack.scale(-1.04F, -1.04F, 1.04F);
+                poseStack.translate(0.0F, -1.501F, 0.0F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - g.bodyRot()));
+                collector.order(2).submitModel(
+                        this.getModel(),
+                        ghostState,
+                        poseStack,
+                        RenderTypes.entityTranslucentEmissive(TEXTURE),
+                        FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY,
+                        tint,
+                        null,
+                        0,
+                        null
+                );
+                poseStack.popPose();
+            }
+        }
+    }
+
+    @Override
+    public Identifier getTextureLocation(CyberMobRenderState state) {
+        return TEXTURE;
+    }
+}

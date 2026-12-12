@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/mantis_blade_edge",
+  "textures": {
+    "0": "sandevistan:item/mantis_blades_glow",
+    "particle": "sandevistan:item/mantis_blades_glow"
+  }
+}

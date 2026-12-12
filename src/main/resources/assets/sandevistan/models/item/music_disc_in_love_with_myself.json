@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sandevistan:item/music_disc_in_love_with_myself"
+  }
+}

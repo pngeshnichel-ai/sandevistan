@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/gorilla_arm_gauntlet",
+  "textures": {
+    "0": "sandevistan:item/gorilla_arms_electric_glow",
+    "particle": "sandevistan:item/gorilla_arms_electric_glow"
+  }
+}

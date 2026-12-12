@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/sandevistan_glow",
+  "textures": {
+    "0": "sandevistan:item/sandevistan_david_glow",
+    "particle": "sandevistan:item/sandevistan_david_glow"
+  }
+}

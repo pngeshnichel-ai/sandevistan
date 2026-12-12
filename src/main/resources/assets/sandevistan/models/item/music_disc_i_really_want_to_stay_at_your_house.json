@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sandevistan:item/music_disc_i_really_want_to_stay_at_your_house"
+  }
+}

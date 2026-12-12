@@ -1,0 +1,39 @@
+{
+    "schemaVersion": 1,
+    "id": "sandevistan",
+    "version": "${version}",
+    "name": "SandevCraft",
+  "description": "A comprehensive Cyberpunk 2077 & Edgerunners cyberware mod. Equip tiered and iconic implants via a holographic Cyberware UI: David's Experimental Sandevistan with time dilation and afterimage trails, Projectile Launch Systems (including Maine's iconic arm cannon), Kiroshi Optics, Fortified Ankles, Leroy Ligaments, and the Capri AI chip. Upgrade gear at Ripperdocs, level up a 5-branch RPG skill tree, fight Maelstrom, Arasaka, and Cyberpsychos—and manage your capacity to survive cyberpsychosis.\n\nМасштабный киберпанк-мод по вселенной Cyberpunk 2077 и Edgerunners. Устанавливай ранговые и культовые импланты в голографическом меню: экспериментальный Сандевистан Дэвида с замедлением времени и шлейфом, Систему запуска снарядов (включая культовую пушку Мейна), оптику Кироси, Укреплённые лодыжки, Связки Лироя и чип ИИ Капри. Прокачивай 5 веток навыков, улучшай хром у рипердоков, сражайся с Мальстрёмом, Арасакой и киберпсихами — и следи за нагрузкой, чтобы не сорваться в киберпсихоз.",
+    "authors": [
+       "RiftWork's"
+    ],
+    "license": "MIT",
+    "icon": "assets/sandevistan/icon.png",
+    "environment": "*",
+    "entrypoints": {
+       "main": [
+          "com.smi7i.sandevistan.Sandevistan",
+          "com.smi7i.sandevistan.ImplantInit"
+       ],
+       "client": [
+          "com.smi7i.sandevistan.client.SandevistanClient",
+          "com.smi7i.sandevistan.client.SandevistanInputClient"
+       ],
+       "modmenu": [
+          "com.smi7i.sandevistan.client.compat.ModMenuCompat"
+       ]
+    },
+    "mixins": [
+       "sandevistan.mixins.json",
+       {
+          "config": "sandevistan.client.mixins.json",
+          "environment": "client"
+       }
+    ],
+    "depends": {
+       "fabricloader": ">=0.20.1",
+       "minecraft": ">=26.2",
+       "java": ">=25",
+       "fabric-api": "*"
+    }
+}

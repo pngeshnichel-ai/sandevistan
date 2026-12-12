@@ -1,0 +1,7 @@
+{
+  "type": "sandevistan:arasaka_sub_lab",
+  "biomes": "#sandevistan:has_arasaka_sub_lab",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

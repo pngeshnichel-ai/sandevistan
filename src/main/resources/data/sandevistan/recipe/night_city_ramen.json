@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WKW",
+    "EMC",
+    " B "
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "K": "minecraft:dried_kelp",
+    "E": "minecraft:egg",
+    "M": "minecraft:cooked_porkchop",
+    "C": "minecraft:carrot",
+    "B": "minecraft:bowl"
+  },
+  "result": {
+    "id": "sandevistan:night_city_ramen",
+    "count": 1
+  }
+}

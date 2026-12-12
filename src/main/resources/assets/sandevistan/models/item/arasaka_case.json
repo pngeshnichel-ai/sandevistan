@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "sandevistan:block/arasaka_case_top",
+    "front": "sandevistan:block/arasaka_case_front",
+    "side": "sandevistan:block/arasaka_case_side",
+    "particle": "sandevistan:block/arasaka_case_top"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 2.5],
+      "to": [15, 7, 13.5],
+      "faces": {
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#front" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#front" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#side" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#side" }
+      }
+    },
+    {
+      "from": [5.5, 2, 1.5],
+      "to": [10.5, 3.2, 2.5],
+      "faces": {
+        "up":    { "uv": [4, 6, 12, 8], "texture": "#side" },
+        "down":  { "uv": [4, 6, 12, 8], "texture": "#side" },
+        "north": { "uv": [4, 6, 12, 8], "texture": "#side" },
+        "east":  { "uv": [4, 6, 6, 8], "texture": "#side" },
+        "west":  { "uv": [4, 6, 6, 8], "texture": "#side" }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [32, 225, 0],
+      "translation": [0, 2.25, 0],
+      "scale": [0.75, 0.75, 0.75]
+    },
+    "thirdperson_righthand": {
+      "rotation": [75, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  }
+}

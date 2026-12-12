@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/cyberdeck_paraline",
+  "textures": {
+    "0": "sandevistan:item/cyberdeck_rippler_glow",
+    "particle": "sandevistan:item/cyberdeck_rippler_glow"
+  }
+}

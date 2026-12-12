@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "sandevistan:block/ripperdoc_table_top",
+    "side": "sandevistan:block/ripperdoc_table_side",
+    "bottom": "sandevistan:block/ripperdoc_table_bottom"
+  }
+}

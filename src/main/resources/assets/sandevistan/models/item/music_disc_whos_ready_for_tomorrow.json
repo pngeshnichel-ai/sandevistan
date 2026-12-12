@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sandevistan:item/music_disc_whos_ready_for_tomorrow"
+  }
+}

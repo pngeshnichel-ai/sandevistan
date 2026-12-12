@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "HGH",
+    " I "
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "H": "minecraft:honeycomb",
+    "G": "minecraft:glass_bottle",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "sandevistan:broseph",
+    "count": 2
+  }
+}

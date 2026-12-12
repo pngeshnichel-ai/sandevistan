@@ -1,0 +1,36 @@
+{
+  "credit": "Maine's PLS (16x16) — Segment 2: Heavy Armored Clamshell Hatch",
+  "texture_size": [16, 16],
+  "textures": {
+    "0": "sandevistan:item/pls_maine",
+    "particle": "sandevistan:item/pls_maine"
+  },
+  "elements": [
+    {
+      "name": "maine_hatch_lid",
+      "from": [5.88, 5.8, 4.18],
+      "to": [10.12, 10.7, 5.00],
+      "faces": {
+        "north": {"uv": [8, 8, 16, 12], "texture": "#0"},
+        "east":  {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [8, 4, 12, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "maine_hatch_hinge",
+      "from": [6.30, 10.1, 3.98],
+      "to": [9.70, 10.9, 4.95],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    }
+  ]
+}

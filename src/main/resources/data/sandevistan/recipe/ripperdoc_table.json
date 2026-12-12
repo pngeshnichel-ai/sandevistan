@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "IDI",
+    "STS"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:comparator",
+    "I": "minecraft:iron_ingot",
+    "D": "minecraft:diamond",
+    "S": "minecraft:smooth_stone",
+    "T": "minecraft:crafting_table"
+  },
+  "result": {
+    "id": "sandevistan:ripperdoc_table",
+    "count": 1
+  }
+}

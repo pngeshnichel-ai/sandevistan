@@ -1,0 +1,17 @@
+{
+  "values": [
+    "sandevistan:mantis_blades",
+    "sandevistan:mantis_blades_thermal",
+    "sandevistan:mantis_blades_electric",
+    "sandevistan:gorilla_arms",
+    "sandevistan:gorilla_arms_thermal",
+    "sandevistan:gorilla_arms_electric",
+    "sandevistan:monowire",
+    "sandevistan:monowire_thermal",
+    "sandevistan:monowire_electric",
+    "sandevistan:pls_physical",
+    "sandevistan:pls_thermal",
+    "sandevistan:pls_electric",
+    "sandevistan:pls_maine"
+  ]
+}

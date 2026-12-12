@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "KMK",
+    " G "
+  ],
+  "key": {
+    "C": "minecraft:charcoal",
+    "K": "minecraft:kelp",
+    "M": "minecraft:milk_bucket",
+    "G": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "sandevistan:real_water",
+    "count": 2
+  }
+}

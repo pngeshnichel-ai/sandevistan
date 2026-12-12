@@ -1,0 +1,20 @@
+package com.smi7i.sandevistan.mixin.client;
+
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(AbstractContainerScreen.class)
+public interface AbstractContainerScreenAccessor {
+    @Accessor("leftPos")
+    int sandevistan$getLeftPos();
+
+    @Accessor("topPos")
+    int sandevistan$getTopPos();
+
+    @Accessor("imageWidth")
+    int sandevistan$getImageWidth();
+
+    @Accessor("imageHeight")
+    int sandevistan$getImageHeight();
+}

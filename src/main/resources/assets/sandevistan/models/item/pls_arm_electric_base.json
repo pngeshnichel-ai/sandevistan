@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/pls_arm_base",
+  "textures": {
+    "0": "sandevistan:item/pls_electric",
+    "particle": "sandevistan:item/pls_electric"
+  }
+}

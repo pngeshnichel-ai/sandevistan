@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/mantis_blade_arm",
+  "textures": {
+    "0": "sandevistan:item/mantis_blades_electric",
+    "particle": "sandevistan:item/mantis_blades_electric"
+  }
+}

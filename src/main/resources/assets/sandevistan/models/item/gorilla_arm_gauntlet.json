@@ -1,0 +1,236 @@
+{
+  "credit": "Gorilla Arms — Full-Enclosure Gauntlet, Side Hydraulic Pistons & Reinforced Knuckles (Blockbench-ready)",
+  "texture_size": [16, 16],
+  "textures": {
+    "0": "sandevistan:item/gorilla_arms",
+    "particle": "sandevistan:item/gorilla_arms"
+  },
+  "elements": [
+    {
+      "name": "forearm_full_enclosure",
+      "from": [5.60, 6.4, 5.60],
+      "to": [10.40, 16.5, 10.40],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "east":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_armor_front",
+      "from": [5.75, 7.6, 5.42],
+      "to": [10.25, 13.2, 6.25],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "east":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_armor_back",
+      "from": [5.75, 7.6, 9.75],
+      "to": [10.25, 13.2, 10.58],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "east":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_cuff_collar",
+      "from": [5.52, 12.2, 5.48],
+      "to": [10.48, 13.95, 10.52],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "wrist_guard_ring",
+      "from": [5.58, 6.3, 5.50],
+      "to": [10.42, 7.8, 10.50],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "piston_left_cylinder",
+      "from": [5.05, 8.8, 7.1],
+      "to": [6.05, 13.0, 8.9],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "piston_left_rod",
+      "from": [5.25, 5.4, 7.45],
+      "to": [5.95, 8.9, 8.55],
+      "faces": {
+        "north": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "east":  {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "west":  {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "up":    {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "down":  {"uv": [8, 0, 12, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "piston_right_cylinder",
+      "from": [9.95, 8.8, 7.1],
+      "to": [10.95, 13.0, 8.9],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "piston_right_rod",
+      "from": [10.05, 5.4, 7.45],
+      "to": [10.75, 8.9, 8.55],
+      "faces": {
+        "north": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "east":  {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "west":  {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "up":    {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "down":  {"uv": [8, 0, 12, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "knuckle_frame_wrap",
+      "from": [5.52, 3.85, 5.42],
+      "to": [10.48, 6.45, 10.58],
+      "faces": {
+        "north": {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "east":  {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "south": {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "west":  {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "up":    {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "down":  {"uv": [0, 4, 8, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "knuckle_duster_front",
+      "from": [5.38, 3.45, 5.02],
+      "to": [10.62, 5.45, 6.15],
+      "faces": {
+        "north": {"uv": [0, 8, 12, 12], "texture": "#0"},
+        "east":  {"uv": [0, 8, 4, 12], "texture": "#0"},
+        "south": {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "west":  {"uv": [8, 8, 12, 12], "texture": "#0"},
+        "up":    {"uv": [0, 8, 12, 12], "texture": "#0"},
+        "down":  {"uv": [0, 8, 12, 12], "texture": "#0"}
+      }
+    },
+    {
+      "name": "knuckle_impact_cap",
+      "from": [5.56, 3.28, 5.32],
+      "to": [10.44, 4.15, 10.42],
+      "faces": {
+        "north": {"uv": [0, 8, 12, 12], "texture": "#0"},
+        "east":  {"uv": [0, 8, 8, 12], "texture": "#0"},
+        "south": {"uv": [0, 8, 12, 12], "texture": "#0"},
+        "west":  {"uv": [0, 8, 8, 12], "texture": "#0"},
+        "up":    {"uv": [0, 4, 8, 8], "texture": "#0"},
+        "down":  {"uv": [0, 8, 12, 12], "texture": "#0"}
+      }
+    },
+    {
+      "name": "knuckle_side_node_l",
+      "from": [5.08, 4.3, 6.9],
+      "to": [5.65, 5.6, 9.1],
+      "faces": {
+        "north": {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "east":  {"uv": [0, 4, 4, 8], "texture": "#0"},
+        "south": {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "west":  {"uv": [0, 8, 6, 12], "texture": "#0"},
+        "up":    {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "down":  {"uv": [0, 12, 8, 14], "texture": "#0"}
+      }
+    },
+    {
+      "name": "knuckle_side_node_r",
+      "from": [10.35, 4.3, 6.9],
+      "to": [10.92, 5.6, 9.1],
+      "faces": {
+        "north": {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "east":  {"uv": [0, 8, 6, 12], "texture": "#0"},
+        "south": {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "west":  {"uv": [0, 4, 4, 8], "texture": "#0"},
+        "up":    {"uv": [0, 12, 8, 14], "texture": "#0"},
+        "down":  {"uv": [0, 12, 8, 14], "texture": "#0"}
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "forearm_plates",
+      "origin": [8, 10, 8],
+      "children": [0, 1, 2, 3, 4]
+    },
+    {
+      "name": "side_pistons",
+      "origin": [8, 9, 8],
+      "children": [5, 6, 7, 8]
+    },
+    {
+      "name": "reinforced_knuckles",
+      "origin": [8, 5, 8],
+      "children": [9, 10, 11, 12, 13]
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [24, -142, 14],
+      "translation": [0, -0.5, 0],
+      "scale": [1.15, 1.15, 1.15]
+    },
+    "ground": {
+      "rotation": [0, 0, 45],
+      "translation": [0, 3, 0],
+      "scale": [0.75, 0.75, 0.75]
+    },
+    "fixed": {
+      "rotation": [0, -180, 0],
+      "translation": [0, 0, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "thirdperson_righthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    }
+  }
+}

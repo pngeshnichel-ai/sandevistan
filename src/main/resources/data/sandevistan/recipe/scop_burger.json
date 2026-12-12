@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "KMK",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:bread",
+    "K": "minecraft:dried_kelp",
+    "M": "minecraft:cooked_porkchop"
+  },
+  "result": {
+    "id": "sandevistan:scop_burger",
+    "count": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "sandevistan:arasaka_outpost",
+  "biomes": "#sandevistan:has_arasaka_outpost",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

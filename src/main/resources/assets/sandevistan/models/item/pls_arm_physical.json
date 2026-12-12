@@ -1,0 +1,264 @@
+{
+  "credit": "Projectile Launch System (Cyberpunk 2077 16x16 Style) — Sculpted Forearm, Radial Breech Drum, Flip-Up Dorsal Barrel & Cyber-Hand",
+  "texture_size": [16, 16],
+  "textures": {
+    "0": "sandevistan:item/pls_physical",
+    "particle": "sandevistan:item/pls_physical"
+  },
+  "elements": [
+    {
+      "name": "inner_cyber_skeleton",
+      "from": [5.65, 5.4, 5.65],
+      "to": [10.35, 16.0, 10.35],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "east":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [0, 0, 4, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "elbow_shell_cap",
+      "from": [5.46, 13.0, 5.46],
+      "to": [10.54, 16.2, 10.54],
+      "faces": {
+        "north": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "east":  {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "west":  {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [8, 4, 12, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_plate_left",
+      "from": [5.38, 6.6, 5.55],
+      "to": [6.22, 13.1, 10.45],
+      "faces": {
+        "north": {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "east":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "west":  {"uv": [8, 8, 16, 12], "texture": "#0"},
+        "up":    {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "down":  {"uv": [8, 4, 12, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_plate_right",
+      "from": [9.78, 6.6, 5.55],
+      "to": [10.62, 13.1, 10.45],
+      "faces": {
+        "north": {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "east":  {"uv": [8, 8, 16, 12], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "west":  {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "up":    {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "down":  {"uv": [8, 4, 12, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_ventral_plate",
+      "from": [5.58, 6.2, 9.80],
+      "to": [10.42, 13.4, 10.62],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "east":  {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "south": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "west":  {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "radial_breech_drum",
+      "from": [6.30, 10.2, 4.72],
+      "to": [9.70, 13.4, 6.02],
+      "faces": {
+        "north": {"uv": [0, 4, 4, 8], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "breech_cowl_left",
+      "from": [5.72, 9.7, 5.00],
+      "to": [6.48, 13.7, 6.18],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "breech_cowl_right",
+      "from": [9.52, 9.7, 5.00],
+      "to": [10.28, 13.7, 6.18],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "dorsal_launcher_cradle",
+      "from": [6.15, 6.1, 4.95],
+      "to": [9.85, 10.4, 6.02],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "south": {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "west":  {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_upper_shroud",
+      "from": [6.48, 5.6, 3.88],
+      "to": [9.52, 10.6, 5.18],
+      "rotation": {"angle": 9, "axis": "x", "origin": [8, 10.4, 5.4]},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 12], "texture": "#0"},
+        "east":  {"uv": [0, 12, 16, 16], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [0, 12, 16, 16], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 4, 8, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_muzzle_tube",
+      "from": [6.88, 4.15, 4.12],
+      "to": [9.12, 9.8, 5.05],
+      "rotation": {"angle": 9, "axis": "x", "origin": [8, 10.4, 5.4]},
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 4, 8, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_piston_left",
+      "from": [6.12, 6.2, 4.35],
+      "to": [6.52, 9.7, 4.88],
+      "rotation": {"angle": 9, "axis": "x", "origin": [8, 10.4, 5.4]},
+      "faces": {
+        "north": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "east":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "south": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "west":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "up":    {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "down":  {"uv": [12, 4, 16, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_piston_right",
+      "from": [9.48, 6.2, 4.35],
+      "to": [9.88, 9.7, 4.88],
+      "rotation": {"angle": 9, "axis": "x", "origin": [8, 10.4, 5.4]},
+      "faces": {
+        "north": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "east":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "south": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "west":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "up":    {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "down":  {"uv": [12, 4, 16, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "underside_power_conduit",
+      "from": [7.20, 6.0, 10.48],
+      "to": [8.80, 13.0, 11.02],
+      "faces": {
+        "north": {"uv": [0, 8, 8, 12], "texture": "#0"},
+        "east":  {"uv": [0, 8, 8, 12], "texture": "#0"},
+        "south": {"uv": [0, 8, 8, 12], "texture": "#0"},
+        "west":  {"uv": [0, 8, 8, 12], "texture": "#0"},
+        "up":    {"uv": [0, 8, 4, 12], "texture": "#0"},
+        "down":  {"uv": [0, 8, 4, 12], "texture": "#0"}
+      }
+    },
+    {
+      "name": "wrist_mech_collar",
+      "from": [5.58, 5.1, 5.58],
+      "to": [10.42, 6.45, 10.42],
+      "faces": {
+        "north": {"uv": [8, 4, 12, 8], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [0, 0, 4, 4], "texture": "#0"},
+        "down":  {"uv": [4, 0, 8, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "hand_dorsal_shell",
+      "from": [5.58, 3.65, 5.55],
+      "to": [10.42, 5.30, 10.45],
+      "rotation": {"angle": -8, "axis": "x", "origin": [8, 5.3, 8]},
+      "faces": {
+        "north": {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "east":  {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "south": {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "west":  {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "up":    {"uv": [8, 0, 12, 4], "texture": "#0"},
+        "down":  {"uv": [12, 0, 16, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "cyber_fingers_glove",
+      "from": [5.72, 2.75, 5.82],
+      "to": [10.28, 3.80, 10.22],
+      "rotation": {"angle": -14, "axis": "x", "origin": [8, 5.3, 8]},
+      "faces": {
+        "north": {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "east":  {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "south": {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "west":  {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "up":    {"uv": [12, 0, 16, 4], "texture": "#0"},
+        "down":  {"uv": [12, 0, 16, 4], "texture": "#0"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [18, -142, 42],
+      "translation": [-0.25, 0.25, 0],
+      "scale": [1.08, 1.08, 1.08]
+    },
+    "ground": {
+      "rotation": [0, 0, 45],
+      "translation": [0, 3, 0],
+      "scale": [0.72, 0.72, 0.72]
+    },
+    "fixed": {
+      "rotation": [0, -180, 0],
+      "translation": [0, 0, 0],
+      "scale": [1.0, 1.0, 1.0]
+    },
+    "thirdperson_righthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.8, 0.8, 0.8]
+    }
+  }
+}

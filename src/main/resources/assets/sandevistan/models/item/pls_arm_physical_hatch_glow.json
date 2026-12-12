@@ -1,0 +1,7 @@
+{
+  "parent": "sandevistan:item/pls_arm_hatch",
+  "textures": {
+    "0": "sandevistan:item/pls_physical_glow",
+    "particle": "sandevistan:item/pls_physical_glow"
+  }
+}

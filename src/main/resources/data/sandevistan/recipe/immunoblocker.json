@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "RDR",
+    "NAN"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "D": "minecraft:glowstone_dust",
+    "R": "minecraft:redstone",
+    "N": "minecraft:gold_nugget",
+    "A": "minecraft:golden_apple"
+  },
+  "result": {
+    "id": "sandevistan:immunoblocker",
+    "count": 2
+  }
+}

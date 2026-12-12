@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "MBM",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "M": "minecraft:cooked_beef",
+    "B": "minecraft:dried_kelp"
+  },
+  "result": {
+    "id": "sandevistan:eezybeef",
+    "count": 2
+  }
+}

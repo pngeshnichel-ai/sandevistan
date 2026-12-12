@@ -1,0 +1,62 @@
+{
+  "credit": "Projectile Launch System (16x16) — Segment 3: Pop-Out Flip-Up Launcher Barrel & Hydraulic Pistons",
+  "texture_size": [16, 16],
+  "textures": {
+    "0": "sandevistan:item/pls_physical",
+    "particle": "sandevistan:item/pls_physical"
+  },
+  "elements": [
+    {
+      "name": "barrel_upper_shroud",
+      "from": [6.48, 5.6, 4.10],
+      "to": [9.52, 10.5, 5.38],
+      "faces": {
+        "north": {"uv": [8, 8, 16, 12], "texture": "#0"},
+        "east":  {"uv": [0, 12, 16, 16], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [0, 12, 16, 16], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 4, 8, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_muzzle_tube",
+      "from": [6.88, 4.15, 4.32],
+      "to": [9.12, 9.8, 5.25],
+      "faces": {
+        "north": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "east":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "south": {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "west":  {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "up":    {"uv": [4, 0, 8, 4], "texture": "#0"},
+        "down":  {"uv": [4, 4, 8, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_piston_left",
+      "from": [6.12, 6.2, 4.55],
+      "to": [6.52, 9.7, 5.08],
+      "faces": {
+        "north": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "east":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "south": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "west":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "up":    {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "down":  {"uv": [12, 4, 16, 8], "texture": "#0"}
+      }
+    },
+    {
+      "name": "barrel_piston_right",
+      "from": [9.48, 6.2, 4.55],
+      "to": [9.88, 9.7, 5.08],
+      "faces": {
+        "north": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "east":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "south": {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "west":  {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "up":    {"uv": [12, 4, 16, 8], "texture": "#0"},
+        "down":  {"uv": [12, 4, 16, 8], "texture": "#0"}
+      }
+    }
+  ]
+}

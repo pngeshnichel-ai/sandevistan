@@ -1,0 +1,62 @@
+{
+  "credit": "Monowire — Compact Flat Inner-Wrist Implant Port (16x16 vanilla texels)",
+  "texture_size": [16, 16],
+  "textures": {
+    "0": "sandevistan:item/monowire",
+    "particle": "sandevistan:item/monowire"
+  },
+  "elements": [
+    {
+      "name": "port_cap",
+      "from": [7.45, 5.8, 7.0],
+      "to": [8.25, 7.8, 9.0],
+      "faces": {
+        "north": {"uv": [0, 0, 1, 2], "texture": "#0"},
+        "east":  {"uv": [0, 0, 2, 2], "texture": "#0"},
+        "south": {"uv": [0, 0, 1, 2], "texture": "#0"},
+        "west":  {"uv": [0, 0, 2, 2], "texture": "#0"},
+        "up":    {"uv": [0, 0, 1, 2], "texture": "#0"},
+        "down":  {"uv": [0, 0, 1, 2], "texture": "#0"}
+      }
+    },
+    {
+      "name": "port_accent_collar",
+      "from": [7.55, 7.8, 7.25],
+      "to": [8.20, 8.8, 8.75],
+      "faces": {
+        "north": {"uv": [0, 4, 1, 5], "texture": "#0"},
+        "east":  {"uv": [0, 4, 2, 5], "texture": "#0"},
+        "south": {"uv": [0, 4, 1, 5], "texture": "#0"},
+        "west":  {"uv": [0, 4, 2, 5], "texture": "#0"},
+        "up":    {"uv": [0, 4, 1, 6], "texture": "#0"},
+        "down":  {"uv": [0, 4, 1, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "forearm_recess_strip",
+      "from": [7.72, 8.8, 7.55],
+      "to": [8.15, 11.8, 8.45],
+      "faces": {
+        "north": {"uv": [4, 0, 5, 3], "texture": "#0"},
+        "east":  {"uv": [4, 0, 5, 3], "texture": "#0"},
+        "south": {"uv": [4, 0, 5, 3], "texture": "#0"},
+        "west":  {"uv": [4, 0, 5, 3], "texture": "#0"},
+        "up":    {"uv": [4, 0, 5, 1], "texture": "#0"},
+        "down":  {"uv": [4, 0, 5, 1], "texture": "#0"}
+      }
+    },
+    {
+      "name": "port_nozzle_slit",
+      "from": [7.38, 6.4, 7.6],
+      "to": [7.55, 7.2, 8.4],
+      "faces": {
+        "north": {"uv": [4, 4, 5, 5], "texture": "#0"},
+        "east":  {"uv": [4, 4, 5, 5], "texture": "#0"},
+        "south": {"uv": [4, 4, 5, 5], "texture": "#0"},
+        "west":  {"uv": [4, 4, 6, 6], "texture": "#0"},
+        "up":    {"uv": [4, 4, 5, 5], "texture": "#0"},
+        "down":  {"uv": [4, 4, 5, 5], "texture": "#0"}
+      }
+    }
+  ]
+}

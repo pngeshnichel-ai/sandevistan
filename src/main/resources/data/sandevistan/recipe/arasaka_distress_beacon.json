@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FNF",
+    "ECE",
+    "FNF"
+  ],
+  "key": {
+    "F": "sandevistan:item_component_tier5",
+    "E": "sandevistan:item_component_tier4",
+    "N": "minecraft:redstone_block",
+    "C": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "sandevistan:arasaka_distress_beacon",
+    "count": 1
+  }
+}
