@@ -6,7 +6,7 @@
   "item.sandevistan.sandevistan_david": "David's Experimental Sandevistan",
   "item.sandevistan.sandevistan_david.corp": "MILITECH APOGEE // EDGERUNNERS PROTOTYPE",
   "item.sandevistan.sandevistan_david.desc": "David Martinez's military-grade prototype. Toggles cleanly on [V] with no duration cap.",
-  "item.sandevistan.sandevistan_david.stats": "[V] Toggle (0.5s CD) • Max Time Dilation, +65% Speed, +145% Attack Speed",
+  "item.sandevistan.sandevistan_david.stats": "[V] Toggle (0.5s CD) • [B] Summon Mech Suit • +65% Speed, +145% Attack Speed",
   "item.sandevistan.sandevistan_david.warning": "Continuously builds cyberpsychosis • At 3/3 triggers nosebleed (1–2 HP / 2s) until disabled!",
   "item.sandevistan.immunoblocker": "Immunoblocker",
   "item.sandevistan.immunoblocker.corp": "BIOTECHNICA // NEURO-STABILIZER",
@@ -1629,5 +1629,18 @@
   "dialogue.sandevistan.smasher.player_last_words": "Whatever, choom. Like I give a shit.",
   "dialogue.sandevistan.smasher.death.1": "Impossible... piece of meat...",
   "dialogue.sandevistan.smasher.death.2": "Arasaka... this isn't over...",
-  "dialogue.sandevistan.smasher.player_victory": "End of the line, Smasher. Not so invincible after all."
+  "dialogue.sandevistan.smasher.player_victory": "End of the line, Smasher. Not so invincible after all.",
+  "mech.sandevistan.requires_david": "[MECH] The mech suit requires David's Experimental Sandevistan!",
+  "mech.sandevistan.hint.requires_david": "Requires David's Experimental Sandevistan",
+  "dialogue.sandevistan.smasher.slaughter": "Don't worry, I'll kill everyone so nobody feels left out.",
+  "capri.sandevistan.live.smasher_slaughter.1": "He's literally shredding EVERYTHING in sight — villagers, animals, mobs! Pure psycho!",
+  "capri.sandevistan.live.smasher_slaughter.2": "My scanners are drowning in red contacts! Smasher's turning this place into a slaughterhouse!",
+  "capri.sandevistan.live.smasher_slaughter.3": "Someone stop this meat grinder! He doesn't care if it's a golem, a cow, or you!",
+  "capri.sandevistan.live.smasher_slaughter.4": "\"So nobody feels left out\", yeah... Classic Adam Smasher — zero target filter!",
+  "capri.sandevistan.live.smasher_slaughter.5": "Poor locals never even saw him coming. Grab his aggro before he clears the whole chunk!",
+  "capri.sandevistan.live.smasher_slaughter.6": "I swear his IFF module is permanently fried. He's attacking EVERYTHING with a pulse!",
+  "capri.sandevistan.live.smasher_slaughter.7": "Even the zombies look terrified right now... That's a military borg with zero brakes!",
+  "capri.sandevistan.live.smasher_slaughter.8": "Good news: he's busy clearing the neighborhood. Bad news: we're next on the list!",
+  "capri.sandevistan.live.smasher_slaughter.9": "Don't just watch the fireworks — hit his flank while he's tossing the whole area around!",
+  "capri.sandevistan.live.smasher_slaughter.10": "Absolute lunatic... My telemetry can't even keep up with the casualties in a 32-meter radius!"
 }

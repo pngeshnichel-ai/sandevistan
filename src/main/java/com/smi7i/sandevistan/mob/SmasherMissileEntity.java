@@ -65,7 +65,7 @@ public class SmasherMissileEntity extends ThrowableProjectile {
     protected boolean canHitEntity(Entity target) {
         if (!super.canHitEntity(target)) return false;
         Entity owner = this.getOwner();
-        if (owner != null && (target == owner || target instanceof AdamSmasherEntity)) {
+        if (owner != null && target == owner) {
             return false;
         }
         return true;
@@ -156,7 +156,7 @@ public class SmasherMissileEntity extends ThrowableProjectile {
         List<LivingEntity> victims = sl.getEntitiesOfClass(LivingEntity.class,
                 new AABB(pos.x - radius, pos.y - radius, pos.z - radius,
                         pos.x + radius, pos.y + radius, pos.z + radius),
-                e -> e.isAlive() && e != owner && !(e instanceof AdamSmasherEntity));
+                e -> e.isAlive() && e != owner && !e.isSpectator());
 
         for (LivingEntity victim : victims) {
             double d = victim.position().add(0, victim.getBbHeight() * 0.5, 0).distanceTo(pos);

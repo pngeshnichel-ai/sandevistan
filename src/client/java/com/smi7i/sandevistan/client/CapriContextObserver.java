@@ -753,6 +753,7 @@ public final class CapriContextObserver {
         }
 
         boolean anyCounterSandy = false;
+        boolean anySlaughtering = false;
         for (AdamSmasherEntity s : smashers) {
             int id = s.getId();
             // 1) Победа над Адамом Смэшером
@@ -781,6 +782,10 @@ public final class CapriContextObserver {
             if (s.isCounterSandevistanActive()) {
                 anyCounterSandy = true;
             }
+            // 5) Тотальная резня окружающих мобов/жителей
+            if (s.isSlaughteringOthers()) {
+                anySlaughtering = true;
+            }
         }
 
         if (anyCounterSandy && !prevSmasherCounterSandy) {
@@ -791,6 +796,11 @@ public final class CapriContextObserver {
         }
         if (!anyCounterSandy) {
             prevSmasherCounterSandy = false;
+        }
+        if (anySlaughtering) {
+            return tryTrigger("smasher_slaughter", CapriEmotion.SHOCK, true, true, false, 35_000L, now,
+                    "Адам Смэшер устроил тотальную резню вокруг — крушит всех жителей, животных и мобов подряд!",
+                    "Adam Smasher is going on an indiscriminate massacre — tearing through every villager, animal, and mob in sight!");
         }
         return false;
     }

@@ -6,7 +6,7 @@
   "item.sandevistan.sandevistan_david": "Экспериментальный «Сандевистан» Дэвида",
   "item.sandevistan.sandevistan_david.corp": "MILITECH APOGEE // EDGERUNNERS PROTOTYPE",
   "item.sandevistan.sandevistan_david.desc": "Военный прототип Дэвида Мартинеса. Запускается по нажатию [V] без лимита времени.",
-  "item.sandevistan.sandevistan_david.stats": "[V] Переключение (КД 0.5с) • Макс. замедление мира, +65% бег, +145% скорость атаки",
+  "item.sandevistan.sandevistan_david.stats": "[V] Переключение (КД 0.5с) • [B] Вызов костюма-меха • +65% бег, +145% атака",
   "item.sandevistan.sandevistan_david.warning": "Постоянно копит киберпсихоз • На 3/3 вызывает кровотечение (1–2 HP / 2с) до отключения!",
   "item.sandevistan.immunoblocker": "Иммуноблокатор",
   "item.sandevistan.immunoblocker.corp": "BIOTECHNICA // НЕЙРОСТАБИЛИЗАТОР",
@@ -1629,5 +1629,18 @@
   "dialogue.sandevistan.smasher.player_last_words": "Плевать мне на это... Главное — я дошёл до конца.",
   "dialogue.sandevistan.smasher.death.1": "Невозможно... кусок мяса...",
   "dialogue.sandevistan.smasher.death.2": "Арасака... это ещё не конец...",
-  "dialogue.sandevistan.smasher.player_victory": "Вот и всё, Смэшер. Не такой уж ты и неуязвимый."
+  "dialogue.sandevistan.smasher.player_victory": "Вот и всё, Смэшер. Не такой уж ты и неуязвимый.",
+  "mech.sandevistan.requires_david": "[MECH] Костюм-мех доступен только с Экспериментальным «Сандевистаном» Дэвида!",
+  "mech.sandevistan.hint.requires_david": "Нужен Экспериментальный «Сандевистан» Дэвида",
+  "dialogue.sandevistan.smasher.slaughter": "Не волнуйся, я убью всех, чтобы никого не обидеть.",
+  "capri.sandevistan.live.smasher_slaughter.1": "Он реально крошит вообще ВСЕХ подряд — жителей, животных, мобов! Полный психопат!",
+  "capri.sandevistan.live.smasher_slaughter.2": "Ого, сканеры захлёбываются от красных отметок! Смэшер решил устроить здесь скотобойню!",
+  "capri.sandevistan.live.smasher_slaughter.3": "Остановите эту мясорубку! Ему плевать, кто перед ним — голем, корова или ты!",
+  "capri.sandevistan.live.smasher_slaughter.4": "«Никого не обидеть», ага... Классический Адам Смэшер — нулевой фильтр целей!",
+  "capri.sandevistan.live.smasher_slaughter.5": "Бедные местные мобы даже не поняли, что на них свалилось. Отвлеки его на себя, пока он не вынес весь чанк!",
+  "capri.sandevistan.live.smasher_slaughter.6": "Клянусь, у него просто завис протокол распознавания «свой-чужой». Он бьёт ВСЁ, что дышит!",
+  "capri.sandevistan.live.smasher_slaughter.7": "Даже зомби сейчас выглядят перепуганными... Вот что значит военный киберскелет без тормозов!",
+  "capri.sandevistan.live.smasher_slaughter.8": "Плюс: он пока занят зачисткой вокруг. Минус: следующими в очереди стоим мы!",
+  "capri.sandevistan.live.smasher_slaughter.9": "Не стой и не смотри на этот фейерверк — заходи с фланга, пока он разбрасывает округу!",
+  "capri.sandevistan.live.smasher_slaughter.10": "Какой же он отбитый... Моя база данных не успевает записывать потери в радиусе 32 метров!"
 }

@@ -430,8 +430,8 @@ public final class MechLifeHud {
             g.pose().popMatrix();
         } else {
             int h = 30, y0 = sh - h - 10;
-            // Без Сандевистана о костюме ничего не напоминает — панели вызова нет (с Кибердекой костюм недоступен).
-            if (!com.smi7i.sandevistan.SandevistanManager.hasAnySandevistan(mc.player)) return;
+            // Панель вызова костюма-меха доступна только с Экспериментальным Сандевистаном Дэвида.
+            if (!com.smi7i.sandevistan.SandevistanManager.hasDavidSandevistan(mc.player)) return;
             boolean ready = summonCd <= 0;
             int color = ready ? GREEN : CYAN;
             HoloUi.begin(g, x0, y0, -HoloUi.TILT);

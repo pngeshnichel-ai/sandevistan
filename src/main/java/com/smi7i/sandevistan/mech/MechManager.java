@@ -836,8 +836,10 @@ public final class MechManager {
     /** Костюм падает с неба туда, куда смотрит игрок (не дальше SUMMON_RANGE). */
     public static void summon(ServerPlayer player) {
         if (ModAttachments.hasMech(player)) return; // уже в костюме
-        // Вызвать костюм можно только с надетым Сандевистаном (обычным или экспериментальным Дэвида).
-        if (!com.smi7i.sandevistan.SandevistanManager.hasAnySandevistan(player)) {
+        // Вызвать костюм можно только с надетым Экспериментальным Сандевистаном Дэвида.
+        if (!com.smi7i.sandevistan.SandevistanManager.hasDavidSandevistan(player)) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mech.sandevistan.requires_david")
+                    .withStyle(net.minecraft.ChatFormatting.RED));
             sync(player);
             return;
         }
@@ -927,6 +929,11 @@ public final class MechManager {
     /** ПКМ по костюму: начинается кат-сцена (подход, стук, затягивание), сама посадка — в BOARD_PULL. */
     public static void startBoarding(ServerPlayer player, MechSuitEntity suit) {
         if (ModAttachments.hasMech(player) || BOARDING.containsKey(player.getUUID()) || !player.isAlive()) return;
+        if (!com.smi7i.sandevistan.SandevistanManager.hasDavidSandevistan(player)) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mech.sandevistan.requires_david")
+                    .withStyle(net.minecraft.ChatFormatting.RED));
+            return;
+        }
         if (player.level().getGameTime() - suit.getSpawnTime() < MechSuitEntity.LAND_TICK + 10) return; // ещё падает
         for (Board b : BOARDING.values()) if (b.suit().equals(suit.getUUID())) return; // в него уже садятся
         long now = player.level().getGameTime();
@@ -970,6 +977,7 @@ public final class MechManager {
 
     public static void equip(ServerPlayer player, MechSuitEntity suit) {
         if (ModAttachments.hasMech(player)) return;
+        if (!com.smi7i.sandevistan.SandevistanManager.hasDavidSandevistan(player)) return;
         // Пока костюм падает — залезть нельзя.
         if (player.level().getGameTime() - suit.getSpawnTime() < MechSuitEntity.LAND_TICK + 10) return;
         player.connection.teleport(suit.getX(), suit.getY(), suit.getZ(), suit.getYRot() + 180.0F, player.getXRot());

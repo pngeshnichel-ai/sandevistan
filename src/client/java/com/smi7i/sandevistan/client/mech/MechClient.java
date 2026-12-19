@@ -281,7 +281,7 @@ public final class MechClient {
         }
         while (SUMMON.consumeClick()) {
             if (ModAttachments.hasMech(mc.player)) continue;
-            if (!com.smi7i.sandevistan.SandevistanManager.hasAnySandevistan(mc.player)) continue; // только с Сандевистаном
+            if (!com.smi7i.sandevistan.SandevistanManager.hasDavidSandevistan(mc.player)) continue; // только с Сандевистаном Дэвида
             if (MechLifeHud.summonCd <= 0) ClientPlayNetworking.send(new SummonMechPayload());
         }
         while (ATTACK.consumeClick()) {
@@ -341,6 +341,10 @@ public final class MechClient {
         if (mc.player == null || mc.gui.screen() != null || ModAttachments.hasMech(mc.player) || MechCutscene.active()) return;
         if (!(mc.hitResult instanceof EntityHitResult hit) || !(hit.getEntity() instanceof MechSuitEntity)) return;
         int x = mc.getWindow().getGuiScaledWidth() / 2, y = mc.getWindow().getGuiScaledHeight() / 2 + 14;
+        if (!com.smi7i.sandevistan.SandevistanManager.hasDavidSandevistan(mc.player)) {
+            HoloUi.centeredText(g, mc.font, Component.translatable("mech.sandevistan.hint.requires_david").getString(), x, y, 0xFF3A48, 1.0F);
+            return;
+        }
         HoloUi.centeredText(g, mc.font, Component.translatable("mech.sandevistan.hint.enter", HoloUi.key(mc.options.keyUse)).getString(), x, y, 0x39FF6A, 1.0F);
     }
 

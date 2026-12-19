@@ -46,6 +46,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -70,6 +71,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class AdamSmasherEntity extends Monster {
     public static final double COUNTER_SANDY_RANGE = 25.0;
+    public static final double SLAUGHTER_RANGE = 32.0;
     public static final float PHASE2_THRESHOLD = 0.45F;
     private static final double BOSSBAR_RANGE = 56.0;
 
@@ -86,6 +88,8 @@ public class AdamSmasherEntity extends Monster {
             SynchedEntityData.defineId(AdamSmasherEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_COUNTER_SANDY =
             SynchedEntityData.defineId(AdamSmasherEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_SLAUGHTERING =
+            SynchedEntityData.defineId(AdamSmasherEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(
             this.getUUID(),
@@ -110,6 +114,8 @@ public class AdamSmasherEntity extends Monster {
     private boolean introLineSpoken = false;
     private boolean sandevistanDialoguePlayed = false;
     private int smasherTauntCd = 120;
+    private int slaughterTauntCd = 80;
+    private int slaughterSignalTicks = 0;
     private int davidQuipCd = 160;
     private int combatTicks = 0;
 
@@ -226,6 +232,7 @@ public class AdamSmasherEntity extends Monster {
         builder.define(DATA_PHASE2, false);
         builder.define(DATA_BREAKDOWN, false);
         builder.define(DATA_COUNTER_SANDY, 0);
+        builder.define(DATA_SLAUGHTERING, false);
     }
 
     @Override
@@ -236,7 +243,15 @@ public class AdamSmasherEntity extends Monster {
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
+        // Тотальная зачистка: атакует абсолютно любых живых существ в радиусе 32 блоков, кроме самого себя
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, LivingEntity.class, 10, false, false,
+                (entity, lvl) -> entity != this
+                        && entity.isAlive()
+                        && !entity.isSpectator()
+                        && !(entity instanceof ArmorStand)
+                        && !(entity instanceof Player p && (p.isCreative() || p.isSpectator()))
+                        && entity.distanceToSqr(this) <= SLAUGHTER_RANGE * SLAUGHTER_RANGE));
     }
 
     public SmasherAnimClip getAnimClip() {
@@ -261,6 +276,11 @@ public class AdamSmasherEntity extends Monster {
 
     public boolean isCounterSandevistanActive() {
         return getCounterSandevistanTicks() > 0;
+    }
+
+    /** Идёт ли сейчас резня окружающих существ (синхронизировано клиенту для реакций Капри). */
+    public boolean isSlaughteringOthers() {
+        return this.entityData.get(DATA_SLAUGHTERING);
     }
 
     private void startClip(SmasherAnimClip clip) {
@@ -396,12 +416,27 @@ public class AdamSmasherEntity extends Monster {
         if (sandyCooldown > 0) sandyCooldown--;
         if (sandyFlankDashCd > 0) sandyFlankDashCd--;
         if (smasherTauntCd > 0) smasherTauntCd--;
+        if (slaughterTauntCd > 0) slaughterTauntCd--;
         if (davidQuipCd > 0) davidQuipCd--;
 
         LivingEntity target = this.getTarget();
-        if (target != null && (!target.isAlive() || target.isSpectator())) {
+        if (target != null && (!target.isAlive() || target.isSpectator()
+                || (target instanceof Player p && p.isCreative()))) {
             this.setTarget(null);
             target = null;
+        }
+
+        // Отслеживание резни не-игроков (для реплики Смэшера и синхронизации Капри)
+        if (target != null && !(target instanceof Player)) {
+            slaughterSignalTicks = Math.max(slaughterSignalTicks, 100);
+            trySmasherSlaughterTaunt(level);
+        }
+        if (slaughterSignalTicks > 0) {
+            slaughterSignalTicks--;
+        }
+        boolean slaughteringNow = slaughterSignalTicks > 0;
+        if (this.entityData.get(DATA_SLAUGHTERING) != slaughteringNow) {
+            this.entityData.set(DATA_SLAUGHTERING, slaughteringNow);
         }
 
         // Реплика при появлении / начале боя (1 раз)
@@ -447,7 +482,7 @@ public class AdamSmasherEntity extends Monster {
                 // По завершении Сандевистана запускаем автономный кулдаун: 12–15с (Ф1) / 7–9с (Ф2)
                 sandyCooldown = p2 ? (140 + this.random.nextInt(41)) : (240 + this.random.nextInt(61));
             }
-        } else if (sandyCooldown <= 0 && target != null && this.distanceTo(target) <= 28.0) {
+        } else if (sandyCooldown <= 0 && target != null && this.distanceTo(target) <= SLAUGHTER_RANGE) {
             // Автономный запуск красного Сандевистана по кулдауну (3.5–4.0с)
             activateRedSandevistan(level, target, false);
         }
@@ -683,7 +718,7 @@ public class AdamSmasherEntity extends Monster {
 
         float dmg = (isPhase2Model() || isCounterSandevistanActive()) ? 17.0F : 14.5F;
         List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, hitBox,
-                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof AdamSmasherEntity));
+                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand));
         for (LivingEntity e : victims) {
             e.hurtServer(level, this.damageSources().mobAttack(this), dmg);
             e.setDeltaMovement(e.getDeltaMovement().add(forward.x * 0.95, 0.38, forward.z * 0.95));
@@ -691,6 +726,9 @@ public class AdamSmasherEntity extends Monster {
             if (e instanceof ServerPlayer sp && dmg >= 6.0F) {
                 trySmasherHitTaunt(level);
                 tryTriggerDavidQuote(level, sp, true);
+            } else if (!(e instanceof Player)) {
+                slaughterSignalTicks = Math.max(slaughterSignalTicks, 120);
+                trySmasherSlaughterTaunt(level);
             }
         }
         level.sendParticles(ParticleTypes.CRIT, impact.x, impact.y, impact.z, 14, 0.6, 0.5, 0.6, 0.12);
@@ -742,7 +780,7 @@ public class AdamSmasherEntity extends Monster {
         AABB box = new AABB(center.x - radius, center.y - 2.0, center.z - radius,
                 center.x + radius, center.y + 4.0, center.z + radius);
         List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, box,
-                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof AdamSmasherEntity));
+                e -> e != this && e.isAlive() && !e.isSpectator() && !(e instanceof ArmorStand));
 
         for (LivingEntity e : victims) {
             double d = Math.sqrt(e.distanceToSqr(center));
@@ -763,6 +801,9 @@ public class AdamSmasherEntity extends Monster {
             if (e instanceof ServerPlayer sp && dealt >= 6.0F) {
                 trySmasherHitTaunt(level);
                 tryTriggerDavidQuote(level, sp, true);
+            } else if (!(e instanceof Player)) {
+                slaughterSignalTicks = Math.max(slaughterSignalTicks, 120);
+                trySmasherSlaughterTaunt(level);
             }
         }
 
@@ -866,6 +907,16 @@ public class AdamSmasherEntity extends Monster {
         if (ModAttachments.hasMech(player)) return true;
         ItemStack os = player.getAttachedOrCreate(ModAttachments.IMPLANT);
         return !os.isEmpty() && os.is(ModItems.SANDEVISTAN_DAVID);
+    }
+
+    /** Реплика при резне окружающих существ (с кулдауном 22–30 с, только если рядом есть игрок). */
+    public void trySmasherSlaughterTaunt(ServerLevel level) {
+        if (slaughterTauntCd > 0) return;
+        if (level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(48.0), Player::isAlive).isEmpty()) {
+            return;
+        }
+        slaughterTauntCd = 440 + this.random.nextInt(160);
+        broadcastSmasherLine(level, "dialogue.sandevistan.smasher.slaughter");
     }
 
     /** Боевой выкрик Смэшера при сильном ударе / отбрасывании игрока (с кулдауном 12–16 с). */
